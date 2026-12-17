@@ -67,8 +67,3 @@ app.post("/insert",(req,res)=>{
 })
 
 
-// crud operations on employee interface 
-interface Employee{
-    eno:number,
-    ename:string
-};
