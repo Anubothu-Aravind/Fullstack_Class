@@ -1,5 +1,6 @@
 import express from "express";
 import mysql from "mysql2/promise";
+import cors from "cors";
 const app = express()
 
 app.listen("9999",() => {
@@ -14,7 +15,7 @@ interface Product{
 }
 
 let product:Product[] = []
-
+app.use(cors());
 app.use(express.json())
 
 const pool = mysql.createPool({
