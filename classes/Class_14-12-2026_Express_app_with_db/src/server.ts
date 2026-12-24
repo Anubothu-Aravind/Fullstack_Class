@@ -1,7 +1,9 @@
 import express from "express";
 import mysql from "mysql2/promise";
+import cors from "cors";
 
 const app=express();
+app.use(cors());
 app.listen(9999,()=>{
     console.log("server started at 9999")
 })
@@ -44,8 +46,8 @@ app.get("/getemp/:eno",async(req,res)=>{
 })
 
 //put example
-app.put("/update",async(req,res)=>{
-    const eno = Number(req.query.eno);
+app.put("/update/:eno",async(req,res)=>{
+    const eno = Number(req.params.eno);
     const ename = req.body.ename;
     await pool.execute("update employee set ename=? where eno=?",[ename,eno])
     res.json({"msg":"updated successfully"})
